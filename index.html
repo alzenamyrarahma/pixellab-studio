@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelLab — Studio Edit Warna & Filter Foto</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Animasi Scroll AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+  </head>
+  <body>
+    <!-- Garis Progres Scroll -->
+    <div id="scroll-progress"></div>
+
+    <!-- Cahaya Latar Nuansa Biru -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="#home" class="logo-navbar"
+        ><i data-feather="aperture"></i> Pixel<span>Lab</span></a
+      >
+      <div class="navbar-nav">
+        <a href="#home">Ruang Edit</a>
+        <a href="#presets">Preset Warna</a>
+        <a href="#creator">Profil Pembuat</a>
+      </div>
+      <div class="navbar-extra">
+        <a href="#" id="search-btn" title="Cari Preset"
+          ><i data-feather="search"></i
+        ></a>
+        <button id="btn-open-modal" class="btn-nav">
+          <i data-feather="download"></i> Simpan Foto
+        </button>
+      </div>
+
+      <!-- Pop-up Search Bar -->
+      <div class="search-form" id="search-form">
+        <input
+          type="search"
+          id="search-box"
+          placeholder="Cari preset foto (cinema, noir, analog)..."
+        />
+        <label for="search-box"><i data-feather="search"></i></label>
+      </div>
+    </nav>
+
+    <!-- Ruang Edit Utama -->
+    <section class="studio" id="home">
+      <div class="studio-header" data-aos="fade-down" data-aos-duration="700">
+        <h1>Eksperimen Visual & Karakter Warna Berbasis Web</h1>
+        <p>
+          Coba berbagai kombinasi pencahayaan dan tone warna pada fotomu secara
+          real-time di satu layar.
+        </p>
+      </div>
+
+      <div class="workspace" data-aos="zoom-in-up" data-aos-duration="800">
+        <div class="preview-box">
+          <div class="preview-toolbar">
+            <span class="file-indicator" id="file-name"
+              >sample-preview.png</span
+            >
+            <div class="photo-actions">
+              <label for="upload-photo" class="btn-upload" id="upload-label">
+                <i data-feather="upload"></i>
+                <span id="upload-btn-text">Upload Foto</span>
+              </label>
+              <button
+                type="button"
+                id="btn-delete-photo"
+                class="btn-delete-photo"
+                title="Kembalikan ke Foto Awal"
+              >
+                <i data-feather="trash-2"></i> Hapus
+              </button>
+              <input type="file" id="upload-photo" accept="image/*" hidden />
+            </div>
+          </div>
+
+          <div class="preview-frame">
+            <img
+              id="target-image"
+              src="assets/image.png"
+              alt="Preview Gambar"
+            />
+          </div>
+
+          <div class="code-output">
+            <code id="css-code"
+              >brightness(100%) contrast(100%) saturate(100%) grayscale(0%)
+              blur(0px)</code
+            >
+            <button id="btn-copy" title="Salin Parameter Warna">
+              <i data-feather="copy"></i> Salin
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-box">
+          <div>
+            <h3><i data-feather="sliders"></i> Pengaturan Tone Foto</h3>
+
+            <div class="slider-group">
+              <div class="label-row">
+                <label>Kecerahan (Brightness)</label>
+                <span id="val-brightness">100%</span>
+              </div>
+              <input
+                type="range"
+                id="brightness"
+                min="20"
+                max="200"
+                value="100"
+              />
+            </div>
+
+            <div class="slider-group">
+              <div class="label-row">
+                <label>Kontras (Contrast)</label>
+                <span id="val-contrast">100%</span>
+              </div>
+              <input
+                type="range"
+                id="contrast"
+                min="20"
+                max="200"
+                value="100"
+              />
+            </div>
+
+            <div class="slider-group">
+              <div class="label-row">
+                <label>Saturasi Warna (Saturation)</label>
+                <span id="val-saturate">100%</span>
+              </div>
+              <input type="range" id="saturate" min="0" max="200" value="100" />
+            </div>
+
+            <div class="slider-group">
+              <div class="label-row">
+                <label>Hitam Putih (Grayscale)</label>
+                <span id="val-grayscale">0%</span>
+              </div>
+              <input type="range" id="grayscale" min="0" max="100" value="0" />
+            </div>
+
+            <div class="slider-group">
+              <div class="label-row">
+                <label>Blur Lensa (Blur)</label>
+                <span id="val-blur">0px</span>
+              </div>
+              <input type="range" id="blur" min="0" max="10" value="0" />
+            </div>
+          </div>
+
+          <div class="control-actions">
+            <button id="btn-reset" class="btn-reset">
+              <i data-feather="rotate-ccw"></i> Reset
+            </button>
+            <button id="btn-export-modal" class="btn-primary">
+              <i data-feather="download"></i> Export Foto
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Koleksi Preset -->
+    <section class="presets" id="presets">
+      <div class="section-header" data-aos="fade-up">
+        <h2>Koleksi Preset Siap Pakai</h2>
+        <p>
+          Klik salah satu kartu di bawah untuk melihat detail tone warnanya dan
+          langsung mencobanya di fotomu.
+        </p>
+      </div>
+
+      <div class="preset-grid" id="preset-grid">
+        <div
+          class="preset-card"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-name="vivid cinema"
+          onclick="
+            openPresetModal(
+              'Vivid Cinema',
+              'Menonjolkan warna cerah dan kontras yang tegas. Pas banget dipakai buat foto jalanan kota, langit biru, atau suasana sore.',
+              115,
+              125,
+              145,
+              0,
+              0,
+            )
+          "
+        >
+          <div class="preset-top">
+            <div class="preset-icon"><i data-feather="film"></i></div>
+            <span class="detail-badge"
+              ><i data-feather="maximize-2"></i> Detail</span
+            >
+          </div>
+          <h4>Vivid Cinema</h4>
+          <p>Warna lebih tajam dan hidup dengan nuansa ala film layar lebar.</p>
+          <span>B:115% • C:125% • S:145%</span>
+        </div>
+
+        <div
+          class="preset-card"
+          data-aos="fade-up"
+          data-aos-delay="250"
+          data-name="noir monochrome"
+          onclick="
+            openPresetModal(
+              'Noir Monochrome',
+              'Mengubah foto menjadi hitam-putih klasik dengan kontras tinggi supaya bayangan dan tekstur foto terlihat lebih kuat.',
+              105,
+              135,
+              0,
+              100,
+              0,
+            )
+          "
+        >
+          <div class="preset-top">
+            <div class="preset-icon"><i data-feather="moon"></i></div>
+            <span class="detail-badge"
+              ><i data-feather="maximize-2"></i> Detail</span
+            >
+          </div>
+          <h4>Noir Monochrome</h4>
+          <p>
+            Efek hitam-putih pekat yang menonjolkan permainan cahaya dan
+            bayangan.
+          </p>
+          <span>B:105% • C:135% • G:100%</span>
+        </div>
+
+        <div
+          class="preset-card"
+          data-aos="fade-up"
+          data-aos-delay="400"
+          data-name="dreamy analog vintage"
+          onclick="
+            openPresetModal(
+              'Dreamy Analog',
+              'Melembutkan warna foto ditambah sedikit efek blur ringan untuk memberi kesan hangat seperti kamera film analog.',
+              95,
+              90,
+              75,
+              15,
+              1,
+            )
+          "
+        >
+          <div class="preset-top">
+            <div class="preset-icon"><i data-feather="sun"></i></div>
+            <span class="detail-badge"
+              ><i data-feather="maximize-2"></i> Detail</span
+            >
+          </div>
+          <h4>Dreamy Analog</h4>
+          <p>
+            Nuansa warna lembut dan hangat ala hasil jepretan kamera analog.
+          </p>
+          <span>B:95% • S:75% • Blur:1px</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil Pembuat (Tata Letak Baru dengan Foto Bulat) -->
+    <section class="creator" id="creator">
+      <div class="creator-card" data-aos="fade-up" data-aos-offset="20">
+        <!-- Foto Profil Bulat (Ganti file assets/about.png dengan fotomu!) -->
+        <div class="creator-avatar-wrap">
+          <img
+            src="assets/about.jpg"
+            alt="Foto Profil Pembuat"
+            class="creator-avatar"
+          />
+          <span class="status-dot" title="Aktif"></span>
+        </div>
+
+        <div class="creator-content">
+          <div class="creator-head">
+            <div>
+              <span class="role-tag">Mahasiswa Pendidikan Multimedia</span>
+              <h2>Alzena Myra Rahma</h2>
+            </div>
+            <span class="nim-pill">NIM:2409404</span>
+          </div>
+
+          <p class="creator-bio">
+            Halo! Aku membuat <strong>PixelLab</strong> sebagai ruang eksplorasi
+            desain web dan pengolahan foto interaktif langsung di browser tanpa
+            perlu aplikasi tambahan.
+          </p>
+
+          <div class="creator-meta">
+            <div class="meta-chip">
+              <i data-feather="book-open"></i> Kelas 5B — Desain & Pemrograman
+              Web
+            </div>
+            <div class="meta-chip">
+              <i data-feather="layers"></i> HTML5 • CSS3 • JavaScript Canvas
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>PixelLab © 2026 — Dibuat oleh <strong>Alzena Myra Rahma</strong></p>
+    </footer>
+
+    <!-- POP-UP MODAL 1: EXPORT & DOWNLOAD FOTO -->
+    <div id="result-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3><i data-feather="download"></i> Export & Simpan Foto</h3>
+          <button class="close-btn" onclick="closeAllModals()">
+            <i data-feather="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Foto sudah siap disimpan dengan setelan warna berikut:</p>
+          <pre><code id="modal-css-code">brightness(100%) contrast(100%) saturate(100%) grayscale(0%) blur(0px)</code></pre>
+        </div>
+        <div class="modal-footer modal-actions-split">
+          <button id="btn-modal-copy" class="btn-reset">
+            <i data-feather="copy"></i> Salin Setelan
+          </button>
+          <button id="btn-download-photo" class="btn-primary">
+            <i data-feather="download"></i> Download Foto (.png)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- POP-UP MODAL 2: DETAIL PRESET -->
+    <div id="preset-detail-modal" class="modal-overlay">
+      <div class="modal-box modal-lg">
+        <div class="modal-header">
+          <h3 id="modal-preset-title">
+            <i data-feather="sliders"></i> Detail Preset
+          </h3>
+          <button class="close-btn" onclick="closeAllModals()">
+            <i data-feather="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="modal-preset-desc">Deskripsi preset.</p>
+          <div class="modal-specs" id="modal-preset-specs"></div>
+          <pre><code id="modal-preset-code">...</code></pre>
+        </div>
+        <div class="modal-footer modal-actions-split">
+          <button class="btn-reset" onclick="closeAllModals()">Tutup</button>
+          <button id="btn-apply-from-modal" class="btn-primary">
+            <i data-feather="zap"></i> Pakai Preset Ini
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Notifikasi</div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
