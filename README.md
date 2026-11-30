@@ -2,8 +2,8 @@
 
 ## Identitas Mahasiswa
 
-- **Nama:** [Nama Lengkap Kamu]
-- **NIM:** [NIM Kamu]
+- **Nama:** Alzena Myra Rahma
+- **NIM:** 2409404
 - **Kelas:** 5B 2026 Desain dan Pemrograman Web
 
 ## Deskripsi Proyek
